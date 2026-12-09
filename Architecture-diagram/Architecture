@@ -1,0 +1,8 @@
+flowchart TD
+    User((End User)) -->|HTTPS| R53[Route 53: project.faizuddin.in]
+    R53 --> CF[CloudFront + ACM SSL us-east-1]
+    CF -->|HTTPS:443| ExtALB[APP-External-ALB + ACM SSL]
+    ExtALB --> WebASG[Web-ASG: Nginx + React<br/>Public Subnets 2a & 2b]
+    WebASG -->|/api/* HTTP:80| IntALB[App-Internal-ALB]
+    IntALB --> AppASG[APP-ASG: Node.js + PM2 :4000<br/>Private App Subnets 2a & 2b]
+    AppASG -->|TCP:3306| RDS[(RDS MySQL: my-3-tier-db<br/>Private DB Subnet 2a)]
